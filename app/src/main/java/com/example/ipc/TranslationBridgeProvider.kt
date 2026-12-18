@@ -26,6 +26,7 @@ class TranslationBridgeProvider : ContentProvider() {
     const val METHOD_LOG_EVENT = "log_event"
 
     const val KEY_PACKAGE = "package"
+    const val KEY_API_MODE = "api_mode"
     const val KEY_TEXT = "text"
     const val KEY_TRANSLATED = "translated"
     const val KEY_SKIPPED = "skipped"
@@ -63,10 +64,14 @@ class TranslationBridgeProvider : ContentProvider() {
     val result = Bundle()
     val ctx = context ?: return result
     val packageName = extras?.getString(KEY_PACKAGE) ?: arg.orEmpty()
+    val apiMode = extras?.getString(KEY_API_MODE).orEmpty()
 
     return when (method) {
       METHOD_GET_CONFIG -> {
         runCatching {
+          runBlocking {
+            preferences.recordBridgeHeartbeat(packageName, apiMode)
+          }
           val settings = runBlocking { preferences.settingsFlow.first() }
           val config = database.appHookConfigDao().getConfigSync(packageName)
           val preloaded = database.translationDao().getPreloadForPackageSync(packageName, limit = 800)

@@ -131,7 +131,10 @@ object HookEngine {
     val latch = CountDownLatch(1)
     ipcExecutor.execute {
       runCatching {
-        val extras = Bundle().apply { putString(TranslationBridgeProvider.KEY_PACKAGE, packageName) }
+        val extras = Bundle().apply {
+          putString(TranslationBridgeProvider.KEY_PACKAGE, packageName)
+          putString(TranslationBridgeProvider.KEY_API_MODE, backend.apiMode.name)
+        }
         val reply = appContext.contentResolver.call(
           TranslationBridgeProvider.CONTENT_URI,
           TranslationBridgeProvider.METHOD_GET_CONFIG,

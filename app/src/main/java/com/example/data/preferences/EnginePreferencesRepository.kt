@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.example.data.model.EngineMode
@@ -20,7 +21,10 @@ data class EngineSettings(
   val globalEnabled: Boolean = true,
   val minTextLength: Int = 2,
   val skipEnglishText: Boolean = true,
-  val preservePlaceholders: Boolean = true
+  val preservePlaceholders: Boolean = true,
+  val lastBridgeSeenAt: Long = 0L,
+  val lastBridgeApiMode: String = "",
+  val lastBridgePackage: String = ""
 )
 
 class EnginePreferencesRepository(private val context: Context) {
@@ -31,6 +35,9 @@ class EnginePreferencesRepository(private val context: Context) {
     val MIN_TEXT_LENGTH = intPreferencesKey("min_text_length")
     val SKIP_ENGLISH_TEXT = booleanPreferencesKey("skip_english_text")
     val PRESERVE_PLACEHOLDERS = booleanPreferencesKey("preserve_placeholders")
+    val LAST_BRIDGE_SEEN_AT = longPreferencesKey("last_bridge_seen_at")
+    val LAST_BRIDGE_API_MODE = stringPreferencesKey("last_bridge_api_mode")
+    val LAST_BRIDGE_PACKAGE = stringPreferencesKey("last_bridge_package")
   }
 
   val settingsFlow: Flow<EngineSettings> = context.dataStore.data.map { prefs ->
@@ -39,7 +46,10 @@ class EnginePreferencesRepository(private val context: Context) {
       globalEnabled = prefs[Keys.GLOBAL_ENABLED] ?: true,
       minTextLength = prefs[Keys.MIN_TEXT_LENGTH] ?: 2,
       skipEnglishText = prefs[Keys.SKIP_ENGLISH_TEXT] ?: true,
-      preservePlaceholders = prefs[Keys.PRESERVE_PLACEHOLDERS] ?: true
+      preservePlaceholders = prefs[Keys.PRESERVE_PLACEHOLDERS] ?: true,
+      lastBridgeSeenAt = prefs[Keys.LAST_BRIDGE_SEEN_AT] ?: 0L,
+      lastBridgeApiMode = prefs[Keys.LAST_BRIDGE_API_MODE].orEmpty(),
+      lastBridgePackage = prefs[Keys.LAST_BRIDGE_PACKAGE].orEmpty()
     )
   }
 
@@ -59,5 +69,13 @@ class EnginePreferencesRepository(private val context: Context) {
 
   suspend fun setPreservePlaceholders(preserve: Boolean) {
     context.dataStore.edit { it[Keys.PRESERVE_PLACEHOLDERS] = preserve }
+  }
+
+  suspend fun recordBridgeHeartbeat(packageName: String, apiMode: String) {
+    context.dataStore.edit { prefs ->
+      prefs[Keys.LAST_BRIDGE_SEEN_AT] = System.currentTimeMillis()
+      if (apiMode.isNotBlank()) prefs[Keys.LAST_BRIDGE_API_MODE] = apiMode
+      if (packageName.isNotBlank()) prefs[Keys.LAST_BRIDGE_PACKAGE] = packageName
+    }
   }
 }

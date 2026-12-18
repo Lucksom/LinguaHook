@@ -42,6 +42,7 @@ data class LinguaHookUiState(
   val isModuleActive: Boolean = false,
   val activeApiMode: HookApiType = HookApiType.INACTIVE,
   val frameworkVersion: Int = 0,
+  val frameworkLabel: String = "API 102 + 82 Ready",
   val settings: EngineSettings = EngineSettings(),
   val enabledAppsCount: Int = 0,
   val totalCachedCount: Int = 0,
@@ -137,10 +138,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     toolsMetaFlow,
     combine(isTranslatingSandboxFlow, snackbarFlow) { a, b -> a to b }
   ) { core, appsMeta, dictMeta, toolsMeta, (translating, snackbar) ->
+    val bridgeActive = core.settings.lastBridgeSeenAt > 0L
+    val isActiveNow = moduleActive || bridgeActive
+    val resolvedApiMode = when {
+      moduleActive -> activeApi
+      bridgeActive -> HookApiType.entries.firstOrNull { it.name == core.settings.lastBridgeApiMode }
+        ?: HookApiType.LEGACY_82
+      else -> HookApiType.INACTIVE
+    }
+    val resolvedLabel = when {
+      moduleActive -> activeApi.label
+      bridgeActive -> "${resolvedApiMode.label} • Hook Verified"
+      else -> "API 102 + 82 Ready"
+    }
+
     LinguaHookUiState(
-      isModuleActive = moduleActive,
-      activeApiMode = activeApi,
+      isModuleActive = isActiveNow,
+      activeApiMode = resolvedApiMode,
       frameworkVersion = fwVersion,
+      frameworkLabel = resolvedLabel,
       settings = core.settings,
       enabledAppsCount = core.enabledAppsCount,
       totalCachedCount = core.totalCachedCount,

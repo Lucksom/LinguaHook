@@ -253,7 +253,7 @@ private fun ModuleStatusHeroCard(
               shape = RoundedCornerShape(8.dp)
             ) {
               Text(
-                text = if (uiState.isModuleActive) uiState.activeApiMode.label else "API 102 + 82 Ready",
+                text = uiState.frameworkLabel,
                 style = MaterialTheme.typography.labelSmall,
                 color = Color(0xFFE0E7FF),
                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)

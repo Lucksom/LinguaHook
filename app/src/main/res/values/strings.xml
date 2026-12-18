@@ -7,7 +7,7 @@
     <string name="nav_models">Models &amp; Logs</string>
     <string name="status_active_title">LSPosed Module Active</string>
     <string name="status_inactive_title">LSPosed Hook Inactive</string>
-    <string name="status_inactive_subtitle">Enable LinguaHook in LSPosed Manager and select target apps in Scope. Your installed APKs stay untouched and keep their original signatures.</string>
+    <string name="status_inactive_subtitle">Enable LinguaHook in LSPosed Manager, keep LinguaHook + your target apps checked in Scope, and launch a scoped app. Installed APKs stay untouched and keep their original signatures.</string>
     <string name="tester_title">Live Translation Sandbox</string>
     <string name="tester_hint">Paste foreign UI text (Chinese, Japanese, Korean, Russian, etc.)…</string>
     <string name="tester_action">Translate to English</string>

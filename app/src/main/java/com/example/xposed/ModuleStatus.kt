@@ -3,16 +3,25 @@ package com.example.xposed
 import com.example.data.model.HookApiType
 
 /**
- * Self-hooked by ModernLibXposedEntry or LegacyXposedEntry inside LinguaHook's own process
- * so the dashboard accurately reflects whether LSPosed is active and which API mode is running.
+ * Self-hooked by ModernLibXposedEntry or LegacyXposedEntry when LinguaHook itself is in scope.
+ * Uses volatile backing fields so R8/ART never constant-folds the default return values.
  */
 object ModuleStatus {
-  @JvmStatic
-  fun isModuleActive(): Boolean = false
+  @Volatile
+  private var defaultActive = false
+
+  @Volatile
+  private var defaultMode = HookApiType.INACTIVE.name
+
+  @Volatile
+  private var defaultVersion = 0
 
   @JvmStatic
-  fun getActiveApiMode(): String = HookApiType.INACTIVE.name
+  fun isModuleActive(): Boolean = defaultActive
 
   @JvmStatic
-  fun getFrameworkVersion(): Int = 0
+  fun getActiveApiMode(): String = defaultMode
+
+  @JvmStatic
+  fun getFrameworkVersion(): Int = defaultVersion
 }
