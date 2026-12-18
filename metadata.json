@@ -1,0 +1,6 @@
+{
+  "name": "LinguaHook",
+  "description": "LSPosed live app translator powered by hybrid ML Kit and Google Translate with local caching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,117 @@
+name: Build & Release APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag (e.g. v1.0.0). Leave empty for auto tag v1.0.<run_number>"
+        required: false
+        default: ""
+        type: string
+      build_variant:
+        description: "APK build variant"
+        required: true
+        default: "release"
+        type: choice
+        options:
+          - release
+          - debug
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build APK & Publish GitHub Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Resolve release tag
+        id: meta
+        run: |
+          TAG="${{ inputs.release_tag }}"
+          if [ -z "$TAG" ]; then
+            TAG="v1.0.${{ github.run_number }}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          SECRET_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          SECRET_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ "${{ inputs.build_variant }}" = "release" ]; then
+            if [ -n "$KEYSTORE_BASE64" ] && [ -n "$SECRET_STORE_PASSWORD" ] && [ -n "$SECRET_KEY_PASSWORD" ]; then
+              echo "$KEYSTORE_BASE64" | base64 --decode > my-upload-key.jks
+              echo "STORE_PASSWORD=$SECRET_STORE_PASSWORD" >> "$GITHUB_ENV"
+              echo "KEY_PASSWORD=$SECRET_KEY_PASSWORD" >> "$GITHUB_ENV"
+            else
+              echo "No release signing secrets found; generating CI signing keystore."
+              CI_PASS="linguahook-ci-sign"
+              keytool -genkeypair -v \
+                -keystore my-upload-key.jks \
+                -alias upload \
+                -keyalg RSA -keysize 2048 -validity 10000 \
+                -storepass "$CI_PASS" -keypass "$CI_PASS" \
+                -dname "CN=LinguaHook, OU=Release, O=LinguaHook, L=Unknown, ST=Unknown, C=US"
+              echo "STORE_PASSWORD=$CI_PASS" >> "$GITHUB_ENV"
+              echo "KEY_PASSWORD=$CI_PASS" >> "$GITHUB_ENV"
+            fi
+            echo "KEYSTORE_PATH=${{ github.workspace }}/my-upload-key.jks" >> "$GITHUB_ENV"
+          else
+            if [ ! -f debug.keystore ] && [ -f debug.keystore.base64 ]; then
+              base64 --decode debug.keystore.base64 > debug.keystore
+            fi
+          fi
+
+      - name: Build APK
+        run: |
+          if [ "${{ inputs.build_variant }}" = "release" ]; then
+            ./gradlew assembleRelease --no-daemon
+          else
+            ./gradlew assembleDebug --no-daemon
+          fi
+
+      - name: Prepare APK file for GitHub Release
+        id: apk
+        run: |
+          VARIANT="${{ inputs.build_variant }}"
+          APK_SRC=$(find "app/build/outputs/apk/$VARIANT" -maxdepth 2 -name "*.apk" | head -n 1)
+          if [ -z "$APK_SRC" ]; then
+            echo "No APK found under app/build/outputs/apk/$VARIANT" >&2
+            exit 1
+          fi
+          OUT_NAME="LinguaHook-${{ steps.meta.outputs.tag }}-${VARIANT}.apk"
+          cp "$APK_SRC" "$OUT_NAME"
+          echo "apk_path=$OUT_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release with APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: LinguaHook ${{ steps.meta.outputs.tag }}
+          files: ${{ steps.apk.outputs.apk_path }}
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+
+      - name: Cleanup temporary keystore
+        if: always()
+        run: rm -f my-upload-key.jks

@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">LinguaHook</string>
+    <string name="xposed_description">Live hybrid translator for installed apps via LSPosed (ML Kit + Google Translate) with zero APK patching.</string>
+    <string name="nav_overview">Overview</string>
+    <string name="nav_apps">Apps</string>
+    <string name="nav_dictionary">Dictionary</string>
+    <string name="nav_models">Models &amp; Logs</string>
+    <string name="status_active_title">LSPosed Module Active</string>
+    <string name="status_inactive_title">LSPosed Hook Inactive</string>
+    <string name="status_inactive_subtitle">Enable LinguaHook in LSPosed Manager and select target apps in Scope. Your installed APKs stay untouched and keep their original signatures.</string>
+    <string name="tester_title">Live Translation Sandbox</string>
+    <string name="tester_hint">Paste foreign UI text (Chinese, Japanese, Korean, Russian, etc.)…</string>
+    <string name="tester_action">Translate to English</string>
+    <string name="apps_search_hint">Search installed apps or package IDs…</string>
+    <string name="dictionary_search_hint">Search original or translated strings…</string>
+    <string name="empty_dictionary_title">No Cached Translations Yet</string>
+    <string name="empty_dictionary_subtitle">Translations captured from scoped apps or tested in the sandbox will appear here for instant editing and pinning.</string>
+    <string name="empty_logs_title">No Hook Activity Logged</string>
+    <string name="empty_logs_subtitle">Once a scoped app starts under LSPosed, hook attachment and translation diagnostics will appear here.</string>
+</resources>
