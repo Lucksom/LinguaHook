@@ -19,7 +19,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">
 
-        <!-- Legacy Xposed / LSPosed 1.9.x compatibility metadata -->
+        <!-- Universal Xposed API 82 metadata (supported across LSPosed 1.9.x - 2.2.2+) -->
         <meta-data
             android:name="xposedmodule"
             android:value="true" />

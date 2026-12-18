@@ -42,7 +42,7 @@ data class LinguaHookUiState(
   val isModuleActive: Boolean = false,
   val activeApiMode: HookApiType = HookApiType.INACTIVE,
   val frameworkVersion: Int = 0,
-  val frameworkLabel: String = "API 102 + 82 Ready",
+  val frameworkLabel: String = "LSPosed Ready",
   val settings: EngineSettings = EngineSettings(),
   val enabledAppsCount: Int = 0,
   val totalCachedCount: Int = 0,
@@ -147,9 +147,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
       else -> HookApiType.INACTIVE
     }
     val resolvedLabel = when {
-      moduleActive -> activeApi.label
-      bridgeActive -> "${resolvedApiMode.label} • Hook Verified"
-      else -> "API 102 + 82 Ready"
+      moduleActive -> "LSPosed Hooked"
+      bridgeActive -> "LSPosed Bridge Active"
+      else -> "LSPosed Ready"
     }
 
     LinguaHookUiState(

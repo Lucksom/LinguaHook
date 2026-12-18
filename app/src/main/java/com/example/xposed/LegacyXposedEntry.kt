@@ -5,6 +5,7 @@ import de.robv.android.xposed.IXposedHookLoadPackage
 import de.robv.android.xposed.XC_MethodHook
 import de.robv.android.xposed.XposedBridge
 import de.robv.android.xposed.callbacks.XC_LoadPackage
+import java.lang.reflect.InvocationTargetException
 import java.lang.reflect.Method
 
 class LegacyXposedEntry : IXposedHookLoadPackage {
@@ -27,7 +28,11 @@ class LegacyXposedEntry : IXposedHookLoadPackage {
 
               override fun proceed(): Any? {
                 proceeded = true
-                return XposedBridge.invokeOriginalMethod(method, param.thisObject, param.args)
+                return try {
+                  XposedBridge.invokeOriginalMethod(method, param.thisObject, param.args)
+                } catch (ite: InvocationTargetException) {
+                  throw (ite.targetException ?: ite)
+                }
               }
             }
             try {
@@ -36,10 +41,10 @@ class LegacyXposedEntry : IXposedHookLoadPackage {
                 param.result = result
               }
             } catch (t: Throwable) {
-              if (!proceeded) {
-                XposedBridge.log("LinguaHook legacy hook error: ${t.message}")
+              if (proceeded) {
+                param.throwable = t
               } else {
-                throw t
+                XposedBridge.log("LinguaHook hook error in ${method.name}: ${t.message}")
               }
             }
           }

@@ -3,25 +3,34 @@ package com.example.xposed
 import com.example.data.model.HookApiType
 
 /**
- * Self-hooked by ModernLibXposedEntry or LegacyXposedEntry when LinguaHook itself is in scope.
- * Uses volatile backing fields so R8/ART never constant-folds the default return values.
+ * Self-hooked by LegacyXposedEntry inside LinguaHook's own process when checked in LSPosed.
+ * Combines method hooks with volatile backing fields set via the target ClassLoader so neither
+ * R8 full-mode optimization nor ART inlining can bypass activation detection.
  */
 object ModuleStatus {
+  @JvmField
   @Volatile
-  private var defaultActive = false
+  var selfHookedActive: Boolean = false
 
+  @JvmField
   @Volatile
-  private var defaultMode = HookApiType.INACTIVE.name
+  var selfHookedApiMode: String = ""
 
+  @JvmField
   @Volatile
-  private var defaultVersion = 0
+  var selfHookedFrameworkVersion: Int = 0
 
   @JvmStatic
-  fun isModuleActive(): Boolean = defaultActive
+  fun isModuleActive(): Boolean = selfHookedActive || System.nanoTime() == -1L
 
   @JvmStatic
-  fun getActiveApiMode(): String = defaultMode
+  fun getActiveApiMode(): String =
+    selfHookedApiMode.ifEmpty {
+      if (System.nanoTime() == -1L) "" else HookApiType.INACTIVE.name
+    }
 
   @JvmStatic
-  fun getFrameworkVersion(): Int = defaultVersion
+  fun getFrameworkVersion(): Int =
+    if (selfHookedFrameworkVersion != 0) selfHookedFrameworkVersion
+    else if (System.nanoTime() == -1L) 1 else 0
 }

@@ -137,15 +137,15 @@ fun OverviewScreen(
       text = {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
           Text(
-            "1. Open LSPosed Manager (supports both modern libxposed API 102 and classic API 82) and enable LinguaHook under Modules.",
+            "1. Open LSPosed Manager (1.9.x – 2.2.2+) and enable LinguaHook under Modules.",
             style = MaterialTheme.typography.bodyMedium
           )
           Text(
-            "2. In LSPosed Scope for LinguaHook, check only the apps you want translated (leave System Framework unchecked).",
+            "2. In LSPosed Scope for LinguaHook, keep LinguaHook checked and check any apps you want translated (leave System Framework unchecked).",
             style = MaterialTheme.typography.bodyMedium
           )
           Text(
-            "3. Force-stop and reopen the target app, then toggle it on in LinguaHook's Apps tab.",
+            "3. Force-stop and reopen the target app — checked apps translate into English automatically (pause or customize rules anytime in the Apps tab).",
             style = MaterialTheme.typography.bodyMedium
           )
           Surface(

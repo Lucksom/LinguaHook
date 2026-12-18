@@ -73,7 +73,20 @@ class TranslationBridgeProvider : ContentProvider() {
             preferences.recordBridgeHeartbeat(packageName, apiMode)
           }
           val settings = runBlocking { preferences.settingsFlow.first() }
-          val config = database.appHookConfigDao().getConfigSync(packageName)
+          var config = database.appHookConfigDao().getConfigSync(packageName)
+          if (config == null && packageName.isNotBlank() && packageName != ctx.packageName) {
+            val label = runCatching {
+              val ai = ctx.packageManager.getApplicationInfo(packageName, 0)
+              ctx.packageManager.getApplicationLabel(ai).toString()
+            }.getOrDefault(packageName)
+            config = com.example.data.local.AppHookConfig(
+              packageName = packageName,
+              appLabel = label,
+              isEnabled = true,
+              lastHookedAt = System.currentTimeMillis()
+            )
+            database.appHookConfigDao().upsertSync(config)
+          }
           val preloaded = database.translationDao().getPreloadForPackageSync(packageName, limit = 800)
           val arr = JSONArray()
           preloaded.forEach { entry ->
@@ -85,7 +98,7 @@ class TranslationBridgeProvider : ContentProvider() {
             )
           }
           result.putBoolean(KEY_GLOBAL_ENABLED, settings.globalEnabled)
-          result.putBoolean(KEY_APP_ENABLED, config?.isEnabled ?: false)
+          result.putBoolean(KEY_APP_ENABLED, config?.isEnabled ?: true)
           result.putBoolean(KEY_SAFE_MODE, config?.safeMode ?: false)
           result.putBoolean(KEY_HOOK_VIEWS, config?.hookTextViews ?: true)
           result.putBoolean(KEY_HOOK_MENUS, config?.hookMenus ?: true)

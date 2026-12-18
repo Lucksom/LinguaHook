@@ -42,8 +42,17 @@ android {
 
   buildTypes {
     release {
-      isCrunchPngs = false
-      isMinifyEnabled = false
+      isCrunchPngs = true
+      isMinifyEnabled = true
+      isShrinkResources = true
+      val abiProp = providers.gradleProperty("abiFilter").orNull
+      ndk {
+        if (!abiProp.isNullOrBlank()) {
+          abiFilters += abiProp.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+        } else {
+          abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        }
+      }
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
@@ -53,6 +62,19 @@ android {
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
       signingConfig = signingConfigs.getByName("debugConfig")
+    }
+  }
+  packaging {
+    jniLibs {
+      useLegacyPackaging = true
+    }
+    resources {
+      excludes += listOf(
+        "META-INF/*.kotlin_module",
+        "META-INF/LICENSE*",
+        "META-INF/NOTICE*",
+        "DebugProbesKt.bin"
+      )
     }
   }
   compileOptions {
@@ -128,7 +150,6 @@ dependencies {
   // implementation(libs.retrofit)
   implementation(libs.mlkit.translate)
   implementation(libs.mlkit.language.id)
-  compileOnly(libs.libxposed.api)
   compileOnly(libs.xposed.api)
   testImplementation(libs.androidx.compose.ui.test.junit4)
   testImplementation(libs.androidx.core)

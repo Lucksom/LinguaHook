@@ -16,6 +16,15 @@ on:
         options:
           - release
           - debug
+      abi_filter:
+        description: "Target CPU ABIs for release APK compression"
+        required: true
+        default: "arm64-v8a"
+        type: choice
+        options:
+          - arm64-v8a
+          - arm64-v8a,armeabi-v7a
+          - all
 
 permissions:
   contents: write
@@ -110,13 +119,17 @@ jobs:
             echo "KEYSTORE_PATH=${{ github.workspace }}/my-upload-key.jks" >> "$GITHUB_ENV"
           fi
 
-      - name: Build APK (Max RAM & Parallel Workers)
+      - name: Build & Compress APK (R8 + Max RAM & Parallel Workers)
         run: |
           TASK="assembleRelease"
+          EXTRA_ARGS=""
           if [ "${{ inputs.build_variant }}" = "debug" ]; then
             TASK="assembleDebug"
+          elif [ "${{ inputs.abi_filter }}" != "all" ]; then
+            EXTRA_ARGS="-PabiFilter=${{ inputs.abi_filter }}"
           fi
           ./gradlew "$TASK" \
+            $EXTRA_ARGS \
             --no-daemon \
             --parallel \
             --build-cache \
@@ -124,7 +137,7 @@ jobs:
             --max-workers="$(nproc)" \
             -Dorg.gradle.jvmargs="-Xmx10g -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC -Dfile.encoding=UTF-8"
 
-      - name: Prepare & verify signed APK for GitHub Release
+      - name: Prepare, zip-check & verify signed APK for GitHub Release
         id: apk
         run: |
           VARIANT="${{ inputs.build_variant }}"
@@ -140,7 +153,10 @@ jobs:
           fi
           OUT_NAME="LinguaHook-${{ steps.meta.outputs.tag }}-${VARIANT}.apk"
           cp "$APK_SRC" "$OUT_NAME"
+          SIZE_MB=$(du -m "$OUT_NAME" | cut -f1)
+          echo "Compressed APK ready: $OUT_NAME (${SIZE_MB} MB)"
           echo "apk_path=$OUT_NAME" >> "$GITHUB_OUTPUT"
+          echo "size_mb=$SIZE_MB" >> "$GITHUB_OUTPUT"
 
       - name: Publish GitHub Release with APK
         uses: softprops/action-gh-release@v2

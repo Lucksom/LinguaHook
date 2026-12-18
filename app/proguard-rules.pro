@@ -1,33 +1,30 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# R8 / ProGuard rules for LinguaHook
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+-dontwarn de.robv.android.xposed.**
+-dontwarn com.google.mlkit.**
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
-
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
-
--dontwarn io.github.libxposed.annotation.**
--adaptresourcefilecontents META-INF/xposed/java_init.list
--keep,allowoptimization,allowobfuscation public class * extends io.github.libxposed.api.XposedModule {
+-keep public class com.example.xposed.LegacyXposedEntry {
+    public <init>();
+    public void handleLoadPackage(de.robv.android.xposed.callbacks.XC_LoadPackage$LoadPackageParam);
+}
+-keep,includedescriptorclasses class com.example.xposed.ModuleStatus {
+    *;
+}
+-keepclassmembers,includedescriptorclasses class com.example.xposed.ModuleStatus {
+    *;
+}
+-keep class com.example.xposed.HookEngine {
+    *;
+}
+-keep class com.example.xposed.HookBackend {
+    *;
+}
+-keep class com.example.xposed.HookInvocation {
+    *;
+}
+-keep public class com.example.ipc.TranslationBridgeProvider {
     public <init>();
 }
--keep public class * implements de.robv.android.xposed.IXposedHookLoadPackage {
-    public <init>();
-}
--keep public class com.example.xposed.ModuleStatus {
-    public static *;
+-keep class com.example.data.local.** {
+    *;
 }
