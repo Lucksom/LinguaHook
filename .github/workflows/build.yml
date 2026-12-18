@@ -34,7 +34,22 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-          cache: gradle
+
+      - name: Set up Gradle with full build & configuration cache
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
+      - name: Cache Android SDK API 37 & build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.android/build-cache
+            /usr/local/lib/android/sdk/platforms/android-37
+            /usr/local/lib/android/sdk/build-tools/37.*
+          key: android-sdk-37-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: |
+            android-sdk-37-${{ runner.os }}-
 
       - name: Accept Android SDK licenses
         run: |
@@ -86,15 +101,21 @@ jobs:
             fi
           fi
 
-      - name: Build APK
+      - name: Build APK (Max RAM & Parallel Workers)
         run: |
-          if [ "${{ inputs.build_variant }}" = "release" ]; then
-            ./gradlew assembleRelease --no-daemon
-          else
-            ./gradlew assembleDebug --no-daemon
+          TASK="assembleRelease"
+          if [ "${{ inputs.build_variant }}" = "debug" ]; then
+            TASK="assembleDebug"
           fi
+          ./gradlew "$TASK" \
+            --no-daemon \
+            --parallel \
+            --build-cache \
+            --configuration-cache \
+            --max-workers="$(nproc)" \
+            -Dorg.gradle.jvmargs="-Xmx10g -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC -Dfile.encoding=UTF-8"
 
-      - name: Prepare APK file for GitHub Release
+      - name: Prepare & verify signed APK for GitHub Release
         id: apk
         run: |
           VARIANT="${{ inputs.build_variant }}"
@@ -102,6 +123,11 @@ jobs:
           if [ -z "$APK_SRC" ]; then
             echo "No APK found under app/build/outputs/apk/$VARIANT" >&2
             exit 1
+          fi
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          APKSIGNER=$(find "$SDK_ROOT/build-tools" -name apksigner -type f 2>/dev/null | sort -V | tail -n 1)
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --print-certs "$APK_SRC"
           fi
           OUT_NAME="LinguaHook-${{ steps.meta.outputs.tag }}-${VARIANT}.apk"
           cp "$APK_SRC" "$OUT_NAME"
