@@ -1,0 +1,100 @@
+SDK: 36
+PRODUCT_NAME: onyx_in
+DEVICE_NAME: onyx
+BOARD_NAME: sun
+SUPPORTED_ABIS: arm64-v8a
+MANUFACTURER: Xiaomi
+BRAND: POCO
+MODEL: 25053PC47I
+
+APP_NAME: LinguaHook
+PACKAGE: com.aistudio.linguahook.xpkqmr
+VERSION_NAME: 1.0
+VERSION_CODE: 1
+
+1797599150.630 10353  1713  1713 E AndroidRuntime: FATAL EXCEPTION: main
+1797599150.630 10353  1713  1713 E AndroidRuntime: Process: com.aistudio.linguahook.xpkqmr, PID: 1713
+1797599150.630 10353  1713  1713 E AndroidRuntime: java.lang.RuntimeException: Cannot create an instance of class t21
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at xd1.h(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:15)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at zm2.d(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:44)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at zm2.a(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:5)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at zm2.b(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:5)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at fw1.b(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:65)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at fw1.c(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:5)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at z24.j(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:73)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at tv2.a(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:52)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at a21.a(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:83)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at oq.h(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:1059)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at yr.d(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:42)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at yr.h(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:9)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at gp3.a(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:171)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at rd2.a(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:69)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at v00.h(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:330)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at yr.d(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:42)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at yr.h(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:9)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at gp3.b(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:148)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at o31.a(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:232)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at o31.b(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:140)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at pe2.a(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:80)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at oq.h(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:1024)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at yr.d(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:42)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at yr.h(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:9)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at lt.b(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:64)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at s.h(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:225)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at yr.d(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:42)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at yr.h(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:9)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at gp3.b(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:148)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at eu.a(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:316)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at mt.h(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:62)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at yr.d(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:42)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at yr.h(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:9)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at gp3.b(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:148)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at ot.a(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:503)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at h6.h(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:102)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at yr.d(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:42)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at yr.h(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:9)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at ms3.a(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:13)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at uh0.n(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:85)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at zt.j(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:37)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at oq1.a(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:78)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at zt.A(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:27)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at e8.l(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:97)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at c5.setOnReadyForComposition(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:22)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at eq2.c(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:10)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at eq2.q(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:19)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at gy0.a(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:21)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at hy0.a(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:270)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at e8.l(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:67)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at c5.onAttachedToWindow(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:334)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.view.View.dispatchAttachedToWindow(View.java:23747)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3545)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3552)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3552)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3552)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:3552)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:4802)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:4177)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:12647)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:2088)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:2097)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.view.Choreographer.doCallbacks(Choreographer.java:1572)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.view.Choreographer.doFrame(Choreographer.java:1453)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:2051)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:1029)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:107)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:274)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:369)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10090)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:616)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1137)
+1797599150.630 10353  1713  1713 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:341)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at zm2.d(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:26)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	... 71 more
+1797599150.630 10353  1713  1713 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.Class java.lang.Object.getClass()' on a null object reference
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at md.<init>(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:1373)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at ym0.<init>(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:5)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	at t21.<init>(r8-map-id-59a551bdbc034b655aba5bf91820452668e61c05e2f30145bec9c7fa85ee4594:26)
+1797599150.630 10353  1713  1713 E AndroidRuntime: 	... 74 more

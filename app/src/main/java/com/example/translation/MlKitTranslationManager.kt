@@ -23,12 +23,19 @@ data class OfflineLanguagePack(
 
 class MlKitTranslationManager {
 
-  private val modelManager = RemoteModelManager.getInstance()
-  private val languageIdentifier = LanguageIdentification.getClient(
-    LanguageIdentificationOptions.Builder()
-      .setConfidenceThreshold(0.42f)
-      .build()
-  )
+  private val modelManager: RemoteModelManager? by lazy {
+    runCatching { RemoteModelManager.getInstance() }.getOrNull()
+  }
+
+  private val languageIdentifier by lazy {
+    runCatching {
+      LanguageIdentification.getClient(
+        LanguageIdentificationOptions.Builder()
+          .setConfidenceThreshold(0.42f)
+          .build()
+      )
+    }.getOrNull()
+  }
 
   val supportedPacks: List<OfflineLanguagePack> = listOf(
     OfflineLanguagePack(TranslateLanguage.CHINESE, "Chinese", "中文"),
@@ -51,63 +58,69 @@ class MlKitTranslationManager {
 
   suspend fun detectLanguage(text: String): String {
     return runCatching {
-      val tag = languageIdentifier.identifyLanguage(text).awaitResult()
+      val idClient = languageIdentifier ?: return@runCatching "auto"
+      val tag = idClient.identifyLanguage(text).awaitResult()
       if (tag == "und" || tag.isBlank()) "auto" else normalizeLangTag(tag)
     }.getOrDefault("auto")
   }
 
   suspend fun getDownloadedLanguageCodes(): Set<String> {
     return runCatching {
-      val models = modelManager.getDownloadedModels(TranslateRemoteModel::class.java).awaitResult()
+      val mgr = modelManager ?: return@runCatching emptySet()
+      val models = mgr.getDownloadedModels(TranslateRemoteModel::class.java).awaitResult()
       models.map { it.language }.toSet()
     }.getOrDefault(emptySet())
   }
 
   suspend fun isModelDownloaded(languageCode: String): Boolean {
+    val mgr = modelManager ?: return false
     val mlKitLang = TranslateLanguage.fromLanguageTag(normalizeLangTag(languageCode)) ?: return false
     val model = TranslateRemoteModel.Builder(mlKitLang).build()
     return runCatching {
-      modelManager.isModelDownloaded(model).awaitResult()
+      mgr.isModelDownloaded(model).awaitResult()
     }.getOrDefault(false)
   }
 
   suspend fun downloadModel(languageCode: String): Result<Unit> {
     return runCatching {
+      val mgr = modelManager ?: error("ML Kit RemoteModelManager unavailable")
       val mlKitLang = TranslateLanguage.fromLanguageTag(normalizeLangTag(languageCode))
         ?: error("Unsupported ML Kit language: $languageCode")
       val model = TranslateRemoteModel.Builder(mlKitLang).build()
       val conditions = DownloadConditions.Builder().build()
-      modelManager.download(model, conditions).awaitResult()
+      mgr.download(model, conditions).awaitResult()
       // Ensure English target model is also ready
       val enModel = TranslateRemoteModel.Builder(TranslateLanguage.ENGLISH).build()
-      if (!modelManager.isModelDownloaded(enModel).awaitResult()) {
-        modelManager.download(enModel, conditions).awaitResult()
+      if (!mgr.isModelDownloaded(enModel).awaitResult()) {
+        mgr.download(enModel, conditions).awaitResult()
       }
     }
   }
 
   suspend fun deleteModel(languageCode: String): Result<Unit> {
     return runCatching {
+      val mgr = modelManager ?: error("ML Kit RemoteModelManager unavailable")
       val mlKitLang = TranslateLanguage.fromLanguageTag(normalizeLangTag(languageCode))
         ?: error("Unsupported ML Kit language: $languageCode")
       val model = TranslateRemoteModel.Builder(mlKitLang).build()
-      modelManager.deleteDownloadedModel(model).awaitResult()
+      mgr.deleteDownloadedModel(model).awaitResult()
     }
   }
 
   suspend fun translateIfDownloaded(text: String, sourceLang: String): Result<String> {
     return runCatching {
+      val mgr = modelManager ?: error("ML Kit RemoteModelManager unavailable")
       val normalized = normalizeLangTag(sourceLang)
       val mlKitLang = TranslateLanguage.fromLanguageTag(normalized)
         ?: error("No ML Kit mapping for $sourceLang")
       if (mlKitLang == TranslateLanguage.ENGLISH) return@runCatching text
 
       val sourceModel = TranslateRemoteModel.Builder(mlKitLang).build()
-      val downloaded = modelManager.isModelDownloaded(sourceModel).awaitResult()
+      val downloaded = mgr.isModelDownloaded(sourceModel).awaitResult()
       if (!downloaded) error("ML Kit model for $mlKitLang not downloaded")
 
       val enModel = TranslateRemoteModel.Builder(TranslateLanguage.ENGLISH).build()
-      if (!modelManager.isModelDownloaded(enModel).awaitResult()) {
+      if (!mgr.isModelDownloaded(enModel).awaitResult()) {
         error("ML Kit English target model not downloaded")
       }
 

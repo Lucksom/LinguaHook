@@ -28,3 +28,12 @@
 -keep class com.example.data.local.** {
     *;
 }
+
+# Preserve ComponentRegistrar classes & no-arg constructors for ML Kit ComponentDiscovery
+-keep class * implements com.google.firebase.components.ComponentRegistrar {
+    <init>();
+    *;
+}
+-keepclassmembers class * implements com.google.firebase.components.ComponentRegistrar {
+    <init>();
+}
